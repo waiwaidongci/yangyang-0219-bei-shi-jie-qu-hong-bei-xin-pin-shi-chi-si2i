@@ -1,0 +1,68 @@
+"""Business commands available through HTTP and the local CLI."""
+from domain import trays, tastes, campaigns, recommendations, vouchers
+
+ALL = ("viewer", "operator", "admin")
+TEAM = ("operator", "admin")
+ADMIN = ("admin",)
+
+OPERATIONS = {
+    "expiring-trays": (trays.expiring_units, TEAM),
+    "consent-evidence": (tastes.consent_report, TEAM),
+    "tasting-pacing": (campaigns.pacing, TEAM),
+    "compare-tasting-times": (recommendations.compare, TEAM),
+    "pickup-queue": (vouchers.counter_pickup, TEAM),
+    "load-tray": (trays.load, TEAM),
+    "withdraw-tray": (trays.withdraw, ADMIN),
+    "extend-tray": (trays.extend, ADMIN),
+    "inspect-tray": (trays.inspect, TEAM),
+    "display-trays": (trays.display, ALL),
+    "tray-ledger": (trays.ledger, TEAM),
+    "register-taster": (tastes.create, ADMIN),
+    "update-tastes": (tastes.change, TEAM),
+    "read-tastes": (tastes.inspect, TEAM),
+    "record-return-note": (tastes.feedback, TEAM),
+    "taster-history": (tastes.history, TEAM),
+    "interest-map": (tastes.interests, TEAM),
+    "open-tasting": (campaigns.open_campaign, ADMIN),
+    "revise-tasting": (campaigns.revise, ADMIN),
+    "pause-tasting": (campaigns.pause, ADMIN),
+    "tasting-usage": (campaigns.usage, ALL),
+    "tasting-policy-history": (campaigns.history, TEAM),
+    "campaign-calendar": (campaigns.calendar, TEAM),
+    "suggest-tasting": (recommendations.suggest, ALL),
+    "explain-tasting": (recommendations.explain, TEAM),
+    "estimate-sample-gap": (recommendations.gap, TEAM),
+    "set-sku-weight": (recommendations.weight, ADMIN),
+    "tasting-weights": (recommendations.read_weights, TEAM),
+    "reserve-tasting": (vouchers.reserve, TEAM),
+    "redeem-tasting": (vouchers.redeem, TEAM),
+    "inspect-tasting-voucher": (vouchers.inspect, TEAM),
+    "visitor-vouchers": (vouchers.history, TEAM),
+    "voucher-reconciliation": (vouchers.reconcile, TEAM),
+}
+
+NO_REPLAY = frozenset({
+    "expiring-trays",
+    "consent-evidence",
+    "tasting-pacing",
+    "compare-tasting-times",
+    "pickup-queue",
+    "inspect-tray",
+    "display-trays",
+    "tray-ledger",
+    "read-tastes",
+    "taster-history",
+    "interest-map",
+    "tasting-usage",
+    "tasting-policy-history",
+    "campaign-calendar",
+    "suggest-tasting",
+    "explain-tasting",
+    "estimate-sample-gap",
+    "tasting-weights",
+    "reserve-tasting",
+    "redeem-tasting",
+    "inspect-tasting-voucher",
+    "visitor-vouchers",
+    "voucher-reconciliation",
+})

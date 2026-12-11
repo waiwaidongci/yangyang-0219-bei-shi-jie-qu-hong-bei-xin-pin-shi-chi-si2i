@@ -1,0 +1,56 @@
+[
+  {
+    "command": "suggest-tasting",
+    "body": {
+      "campaign": "morning",
+      "guest": "g1",
+      "at": 65
+    }
+  },
+  {
+    "command": "reserve-tasting",
+    "body": {
+      "campaign": "morning",
+      "guest": "g1",
+      "at": 65,
+      "voucher": "V1"
+    },
+    "role": "operator"
+  },
+  {
+    "command": "withdraw-tray",
+    "body": {
+      "tray": "R1",
+      "expected": 1,
+      "at": 68,
+      "reason": "overbaked sample"
+    },
+    "role": "admin"
+  },
+  {
+    "command": "redeem-tasting",
+    "body": {
+      "voucher": "V1",
+      "at": 70
+    },
+    "role": "operator"
+  },
+  {
+    "command": "update-tastes",
+    "body": {
+      "guest": "g1",
+      "expected": 1,
+      "category": "pastry",
+      "enabled": false
+    },
+    "role": "operator"
+  },
+  {
+    "command": "suggest-tasting",
+    "body": {
+      "campaign": "morning",
+      "guest": "g1",
+      "at": 70
+    }
+  }
+]

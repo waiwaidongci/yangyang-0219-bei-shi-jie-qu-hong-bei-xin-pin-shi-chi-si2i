@@ -1,0 +1,60 @@
+[
+  [
+    "load-tray",
+    {
+      "tray": "R1",
+      "store": "rose",
+      "sku": "choco",
+      "category": "pastry",
+      "units": 2,
+      "baked_at": 55,
+      "start": 60,
+      "use_by": 120,
+      "status": "sample"
+    }
+  ],
+  [
+    "load-tray",
+    {
+      "tray": "R2",
+      "store": "rose",
+      "sku": "plain",
+      "category": "bread",
+      "units": 4,
+      "baked_at": 55,
+      "start": 60,
+      "use_by": 130,
+      "status": "regular"
+    }
+  ],
+  [
+    "register-taster",
+    {
+      "guest": "g1",
+      "category": "pastry",
+      "enabled": true,
+      "explore": true
+    }
+  ],
+  [
+    "register-taster",
+    {
+      "guest": "g2",
+      "category": "bread",
+      "enabled": true,
+      "explore": false
+    }
+  ],
+  [
+    "open-tasting",
+    {
+      "campaign": "morning",
+      "store": "rose",
+      "day": 1,
+      "opens": 60,
+      "closes": 130,
+      "quota": 3,
+      "sample_floor": 2
+    }
+  ]
+]
